@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Smart Medicine Storage</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <div>
+                <h2>MediVault</h2>
+                <p>SMART STORAGE</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav>
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-border-all"></i>
+                Overview
+            </a>
+
+            <a href="#sensors" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                Sensor Monitoring
+            </a>
+
+            <a href="#medicines" class="nav-link">
+                <i class="fa-solid fa-pills"></i>
+                Medicine Inventory
+            </a>
+
+            <a href="#alerts" class="nav-link">
+                <i class="fa-solid fa-bell"></i>
+                Alerts
+            </a>
+
+            <a href="#access" class="nav-link">
+                <i class="fa-solid fa-id-card"></i>
+                Access Logs
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="security-card">
+                <div class="security-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h4>Your medicines, protected.</h4>
+                <p>MediVault monitors your storage environment and access.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                System Dashboard
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">DASHBOARD / OVERVIEW</p>
+                <h2>Overview</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="online-dot"></span>
+                    <span id="connectionStatus">Connecting...</span>
+                </div>
+
+                <button class="refresh-button" onclick="loadDashboard()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR SMART MEDICINE STORAGE</p>
+                    <h1>Welcome to <span>MediVault.</span></h1>
+                    <p class="welcome-description">
+                        Keep track of your medicines, monitor storage conditions
+                        and stay informed with real-time alerts.
+                    </p>
+                </div>
+
+                <div class="welcome-art">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <div class="art-circle"></div>
+                </div>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon temperature-icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+                        <span class="stat-label">TEMPERATURE</span>
+                    </div>
+
+                    <h2 id="temperatureValue">-- °C</h2>
+                    <p>Current storage temperature</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon humidity-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="stat-label">HUMIDITY</span>
+                    </div>
+
+                    <h2 id="humidityValue">-- %</h2>
+                    <p>Current moisture level</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon medicine-icon">
+                            <i class="fa-solid fa-capsules"></i>
+                        </div>
+                        <span class="stat-label">MEDICINES</span>
+                    </div>
+
+                    <h2 id="medicineCount">0</h2>
+                    <p>Different medicines stored</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon alert-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <span class="stat-label">ACTIVE ALERTS</span>
+                    </div>
+
+                    <h2 id="alertCount">0</h2>
+                    <p>Detected storage warnings</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SENSOR MONITORING -->
+        <section id="sensors" class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ENVIRONMENTAL MONITORING</p>
+                    <h2>Storage Conditions</h2>
+                    <p class="section-description">
+                        Monitor the environment inside your medicine cabinet.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="monitor-grid">
+
+                <div class="monitor-card">
+
+                    <div class="monitor-heading">
+                        <div class="monitor-icon temperature-icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+
+                        <span>Temperature</span>
+                    </div>
+
+                    <h2 id="sensorTemperature">-- °C</h2>
+
+                    <div class="progress-track">
+                        <div class="progress-fill temperature-fill"
+                             id="temperatureProgress"></div>
+                    </div>
+
+                    <div class="range-text">
+                        <span>Demo range: 18°C – 30°C</span>
+                    </div>
+
+                </div>
+
+
+                <div class="monitor-card">
+
+                    <div class="monitor-heading">
+                        <div class="monitor-icon humidity-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+
+                        <span>Humidity</span>
+                    </div>
+
+                    <h2 id="sensorHumidity">-- %</h2>
+
+                    <div class="progress-track">
+                        <div class="progress-fill humidity-fill"
+                             id="humidityProgress"></div>
+                    </div>
+
+                    <div class="range-text">
+                        <span>Demo range: 30% – 60%</span>
+                    </div>
+
+                </div>
+
+
+                <div class="monitor-card">
+
+                    <div class="monitor-heading">
+                        <div class="monitor-icon door-icon">
+                            <i class="fa-solid fa-door-closed"></i>
+                        </div>
+
+                        <span>Cabinet Door</span>
+                    </div>
+
+                    <h2 id="doorStatus">--</h2>
+
+                    <p class="monitor-note">
+                        Current cabinet door condition
+                    </p>
+
+                </div>
+
+
+                <div class="monitor-card">
+
+                    <div class="monitor-heading">
+                        <div class="monitor-icon lock-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <span>Lock Status</span>
+                    </div>
+
+                    <h2 id="lockStatus">--</h2>
+
+                    <p class="monitor-note">
+                        Current cabinet lock condition
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALERTS -->
+        <section id="alerts" class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SYSTEM NOTIFICATIONS</p>
+                    <h2>Alerts & Warnings</h2>
+                    <p class="section-description">
+                        Important notifications about your medicine storage.
+                    </p>
+                </div>
+
+                <span class="count-badge" id="alertBadge">0 Alerts</span>
+            </div>
+
+            <div class="alert-container" id="alertsList">
+                <div class="empty-state">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>All clear!</h3>
+                    <p>No active alerts detected.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MEDICINE INVENTORY -->
+        <section id="medicines" class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MEDICINE MANAGEMENT</p>
+                    <h2>Medicine Inventory</h2>
+                    <p class="section-description">
+                        Manage the medicines stored in your MediVault.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ADD MEDICINE FORM -->
+            <div class="form-card">
+
+                <h3><i class="fa-solid fa-plus"></i> Add New Medicine</h3>
+
+                <form id="medicineForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="medicineId">Medicine ID</label>
+                            <input type="number" id="medicineId"
+                                   placeholder="Example: 4" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineName">Medicine Name</label>
+                            <input type="text" id="medicineName"
+                                   placeholder="Enter medicine name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineQuantity">Quantity</label>
+                            <input type="number" id="medicineQuantity"
+                                   placeholder="Enter quantity" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineExpiry">Expiry Date</label>
+                            <input type="date" id="medicineExpiry" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Medicine
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- MEDICINE TABLE -->
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Stored Medicines</h3>
+                    <span id="inventoryCount">0 medicines</span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>MEDICINE NAME</th>
+                                <th>QUANTITY</th>
+                                <th>EXPIRY DATE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="medicineTable">
+
+                            <tr>
+                                <td colspan="5" class="empty-table">
+                                    Loading medicines...
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RFID ACCESS LOGS -->
+        <section id="access" class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SECURITY MONITORING</p>
+                    <h2>RFID Access Logs</h2>
+                    <p class="section-description">
+                        View authorized and unauthorized card scans.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- RFID TEST FORM -->
+            <div class="form-card">
+
+                <h3><i class="fa-solid fa-id-card"></i> Test RFID Scan</h3>
+
+                <form id="rfidForm">
+
+                    <div class="form-group">
+                        <label for="rfidUid">RFID Card UID</label>
+
+                        <input type="text" id="rfidUid"
+                               placeholder="Example: 01 02 03 04" required>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        <i class="fa-solid fa-wifi"></i>
+                        Simulate Card Scan
+                    </button>
+
+                </form>
+
+                <p class="form-note">
+                    This form simulates RFID scans through the backend.
+                    Actual Arduino integration will be added later.
+                </p>
+
+            </div>
+
+
+            <!-- ACCESS LOG TABLE -->
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Recent Access Activity</h3>
+                    <span id="accessCount">0 records</span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CARD UID</th>
+                                <th>ACCESS STATUS</th>
+                                <th>DATE & TIME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="accessTable">
+
+                            <tr>
+                                <td colspan="3" class="empty-table">
+                                    Loading access logs...
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>
+                <strong>MediVault</strong>
+                <span> · Smart Medicine Storage System</span>
+            </div>
+
+            <p>Designed for safer medicine storage.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MESSAGE POPUP -->
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "author": "MediVault",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": -100,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellow",
+      "top": 0,
+      "left": 300,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": 100,
+      "left": 300,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg",
+      "top": -100,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ry",
+      "top": 0,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 100,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 200,
+      "left": 300,
+      "attrs": {
+        "temperature": "25",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "doorSwitch",
+      "top": 300,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 400,
+      "left": 300,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 500,
+      "left": 300,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "top": 500,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 500,
+      "left": 750,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["uno:5", "rg:1", "green", []],
+    ["rg:2", "green:A", "green", []],
+    ["green:C", "uno:GND.1", "black", []],
+
+    ["uno:6", "ry:1", "green", []],
+    ["ry:2", "yellow:A", "green", []],
+    ["yellow:C", "uno:GND.1", "black", []],
+
+    ["uno:7", "rr:1", "green", []],
+    ["rr:2", "red:A", "green", []],
+    ["red:C", "uno:GND.1", "black", []],
+
+    ["dht:VCC", "uno:5V", "red", []],
+    ["dht:SDA", "uno:2", "green", []],
+    ["dht:GND", "uno:GND.1", "black", []],
+
+    ["doorSwitch:2", "uno:3", "green", []],
+    ["doorSwitch:1", "uno:GND.1", "black", []],
+
+    ["buzzer:1", "uno:8", "green", []],
+    ["buzzer:2", "uno:GND.1", "black", []],
+
+    ["lcd:VCC", "uno:5V", "red", []],
+    ["lcd:GND", "uno:GND.1", "black", []],
+    ["lcd:SDA", "uno:A4", "green", []],
+    ["lcd:SCL", "uno:A5", "green", []],
+
+    ["rfid:3.3V", "uno:3.3V", "red", []],
+    ["rfid:GND", "uno:GND.1", "black", []],
+    ["rfid:RST", "uno:9", "green", []],
+    ["rfid:SDA", "uno:10", "green", []],
+    ["rfid:MOSI", "uno:11", "green", []],
+    ["rfid:MISO", "uno:12", "green", []],
+    ["rfid:SCK", "uno:13", "green", []],
+
+    ["servo:GND", "uno:GND.1", "black", []],
+    ["servo:V+", "uno:5V", "red", []],
+    ["servo:PWM", "uno:4", "green", []]
+  ],
+  "dependencies": {}
+}
