@@ -8,7 +8,7 @@ Arduino (Wokwi) -> serial_bridge.py -> Spring Boot backend -> web dashboard
 
 ## Circuit diagram
 
-![MediVault wiring diagram](docs/medivault-circuit-diagram.png)
+![MediVault wiring diagram](medivault-circuit-diagram.png)
 
 ## What to install
 
